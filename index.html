@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <script>
+      document.documentElement.classList.add("js-ready");
       (function () {
         var pref;
         try { pref = sessionStorage.getItem("opus-lang-pref") || localStorage.getItem("opus-lang-pref"); } catch (e) {}
@@ -30,11 +31,12 @@
     <meta name="twitter:image" content="https://opusformosa.org/images/opus-formosa-logo.png" />
     <link rel="icon" href="assets/opus_formosa_logo.png" type="image/png" />
     <link rel="stylesheet" href="assets/nav-mobile.css" />
+    <link rel="stylesheet" href="assets/opus-theme.css" />
     <script src="assets/nav-bar.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -42,19 +44,19 @@
         theme: {
           extend: {
             colors: {
-              ink:      '#0d0b09',
-              cream:    '#f0e8d8',
-              'cream-dim': '#9e9080',
-              gold:     '#c89840',
+              ink: '#0d0b09',
+              cream: '#f0e8d8',
+              'cream-dim': '#b5a898',
+              gold: '#c89840',
               'gold-faint': 'rgba(200,152,64,0.12)',
-              warm:     '#5a4f45',
+              warm: '#6b5e52',
               classical: { gold: '#c89840', dark: '#0d0b09', paper: '#f0e8d8', soft: '#2a2520' },
             },
             fontFamily: {
-              display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-              serif:   ['"Cormorant Garamond"', 'Georgia', 'serif'],
-              body:    ['"Crimson Pro"', 'Georgia', 'serif'],
-              sans:    ['"Crimson Pro"', 'Georgia', 'serif'],
+              display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'Georgia', 'serif'],
+              serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'Georgia', 'serif'],
+              body: ['"Crimson Pro"', '"Noto Serif TC"', 'Georgia', 'serif'],
+              sans: ['"Crimson Pro"', '"Noto Serif TC"', 'Georgia', 'serif'],
             },
           },
         },
@@ -82,153 +84,83 @@
     </script>
 
     <title>Opus Formosa - 福爾摩沙藝響</title>
-
-    <style>
-      /* ── Grain overlay ── */
-      body::after {
-        content: '';
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 9999;
-        opacity: 0.032;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E");
-      }
-
-      /* ── Scroll fade ── */
-      .fade-in {
-        opacity: 0;
-        transform: translateY(32px);
-        transition: opacity 1s cubic-bezier(0.22,1,0.36,1), transform 1s cubic-bezier(0.22,1,0.36,1);
-      }
-      .fade-in.is-visible { opacity: 1; transform: none; }
-
-      /* ── Marquee ── */
-      .marquee-wrap { overflow: hidden; }
-      .marquee-track {
-        display: flex;
-        width: max-content;
-        animation: marquee 32s linear infinite;
-      }
-      @keyframes marquee {
-        from { transform: translateX(0); }
-        to   { transform: translateX(-50%); }
-      }
-
-      /* ── Scroll indicator pulse ── */
-      .scroll-line {
-        animation: spulse 2.4s ease-in-out infinite;
-      }
-      @keyframes spulse {
-        0%,100% { opacity: 0.1; transform: scaleY(0.6); }
-        50%      { opacity: 0.5; transform: scaleY(1); }
-      }
-
-      /* ── Letter paper ── */
-      .paper {
-        background: #f5ede0;
-        box-shadow: 0 0 0 1px rgba(200,152,64,0.08), 0 32px 80px rgba(0,0,0,0.5), 0 0 120px rgba(200,152,64,0.06);
-      }
-
-      /* ── Gold rule ── */
-      .gold-rule {
-        height: 1px;
-        background: linear-gradient(to right, transparent, rgba(200,152,64,0.5), transparent);
-      }
-
-      /* ── Card hover ── */
-      .card-border {
-        border: 1px solid rgba(200,152,64,0.18);
-        transition: border-color 0.3s ease;
-      }
-      .card-border:hover { border-color: rgba(200,152,64,0.45); }
-
-      /* ── Oversized section number ── */
-      .sec-num {
-        font-family: 'Cormorant Garamond', Georgia, serif;
-        font-weight: 300;
-        font-size: clamp(5rem, 12vw, 10rem);
-        line-height: 1;
-        color: rgba(200,152,64,0.08);
-        user-select: none;
-        letter-spacing: -0.02em;
-        flex-shrink: 0;
-      }
-
-      /* ── Pull quote bar ── */
-      .pull-q {
-        border-left: 2px solid #c89840;
-        padding-left: 1.5rem;
-        font-family: 'Cormorant Garamond', Georgia, serif;
-        font-style: italic;
-        font-weight: 300;
-      }
-    </style>
   </head>
 
   <body class="bg-ink text-cream font-body antialiased">
     <nav-bar lang="zh"></nav-bar>
 
     <!-- ══════════════ HERO ══════════════ -->
-    <header class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-ink">
-
-      <!-- Radial glow -->
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_40%,rgba(200,152,64,0.055)_0%,transparent_70%)] pointer-events-none"></div>
+    <header class="relative min-h-[calc(100svh-64px)] flex flex-col items-center justify-center overflow-hidden bg-ink pt-10 pb-28">
+      <!-- Radial ambient light -->
+      <div class="absolute inset-0 hero-glow pointer-events-none"></div>
 
       <!-- Top rule -->
       <div class="absolute top-0 inset-x-0 gold-rule"></div>
 
-      <div class="relative z-10 text-center px-6 fade-in is-visible">
-        <!-- Eyebrow -->
-        <p class="font-body text-gold/70 tracking-[0.35em] uppercase text-xs mb-10 md:mb-14">福爾摩沙藝響</p>
+      <div class="relative z-10 max-w-3xl mx-auto text-center px-6 fade-in is-visible">
+        <p class="font-body text-gold text-sm tracking-[0.26em] mb-7 md:mb-9">福爾摩沙藝響</p>
 
-        <!-- Logo -->
-        <img src="opus_formosa_logo_white.png" alt="Opus Formosa"
-          class="mx-auto mb-8 w-56 md:w-72 h-auto opacity-90" fetchpriority="high" />
+        <img
+          src="opus_formosa_logo_white.png"
+          alt="Opus Formosa"
+          width="288"
+          height="163"
+          class="mx-auto mb-7 w-52 md:w-68 h-auto opacity-95"
+          fetchpriority="high"
+        />
 
-        <!-- Display tagline -->
-        <h1 class="font-display font-normal text-cream/80 text-xl md:text-2xl tracking-[0.12em] mb-3">
+        <h1 class="font-display font-medium text-cream text-2xl sm:text-3xl md:text-4xl tracking-[0.12em] leading-snug mb-4">
           重新定義 21 世紀藝術家
         </h1>
 
-        <!-- Thin gold line -->
-        <div class="w-16 h-px bg-gold/40 mx-auto my-8"></div>
+        <div class="w-16 h-px bg-gold/45 mx-auto my-6"></div>
 
-        <!-- Subtitle -->
-        <p class="font-display font-normal italic text-cream-dim text-base md:text-lg tracking-wide">
-          音樂 · 連結 · 台灣
+        <p class="font-display font-normal text-cream-dim text-base md:text-lg tracking-[0.16em] mb-9">
+          音樂、連結與台灣，向世界開啟的古典樂平台
         </p>
-      </div>
 
-      <!-- Marquee ticker -->
-      <div class="absolute bottom-20 inset-x-0 marquee-wrap border-t border-b border-gold/10 py-3">
-        <div class="marquee-track font-body text-gold/40 text-xs tracking-[0.22em] uppercase select-none">
-          <span class="px-10">Taiwan</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">Bilbao</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">2026</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">古典音樂</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">Basque Musikaste</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">Opus Formosa</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">台北</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">台中</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">高雄</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">畢爾包</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">Taiwan</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">Bilbao</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">2026</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">古典音樂</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">Basque Musikaste</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">Opus Formosa</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">台北</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">台中</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">高雄</span><span class="text-gold/15 px-2">·</span>
-          <span class="px-10">畢爾包</span><span class="text-gold/15 px-2">·</span>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="festival2027.html" class="of-btn-primary w-full sm:w-auto">
+            探索 2027 Opus 音樂節
+          </a>
+          <a href="#letter" class="of-btn-outline w-full sm:w-auto">
+            閱讀藝術總監的話
+          </a>
         </div>
       </div>
 
+      <!-- Marquee ticker with accessible pause control -->
+      <div id="hero-marquee" class="absolute bottom-14 inset-x-0 marquee-bar">
+        <div class="marquee-wrap" aria-label="演出城市與音樂節巡迴">
+          <div class="marquee-track font-body text-gold/75 text-xs tracking-[0.2em] select-none">
+            <span class="px-9">台灣 Taiwan</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9">畢爾包 Bilbao</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9">2026 &amp; 2027 樂季</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9">古典音樂</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9">Basque Musikaste</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9">Opus Formosa</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9">台北</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9">台中</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9">高雄</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9" aria-hidden="true">台灣 Taiwan</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9" aria-hidden="true">畢爾包 Bilbao</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9" aria-hidden="true">2026 &amp; 2027 樂季</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9" aria-hidden="true">古典音樂</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9" aria-hidden="true">Basque Musikaste</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9" aria-hidden="true">Opus Formosa</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9" aria-hidden="true">台北</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9" aria-hidden="true">台中</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+            <span class="px-9" aria-hidden="true">高雄</span><span class="text-gold/30 px-1" aria-hidden="true">/</span>
+          </div>
+        </div>
+        <button type="button" id="marquee-toggle" class="marquee-toggle" aria-label="暫停滾動文字">
+          暫停
+        </button>
+      </div>
+
       <!-- Scroll indicator -->
-      <div class="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
-        <div class="w-px h-10 bg-gold/50 scroll-line origin-top"></div>
+      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1" aria-hidden="true">
+        <div class="w-px h-8 bg-gold/55 scroll-line origin-top"></div>
       </div>
 
       <!-- Bottom rule -->
@@ -236,31 +168,74 @@
     </header>
 
     <main>
-
       <!-- ══ 1. Mission ══ -->
-      <section class="fade-in py-24 md:py-36 px-8">
+      <section class="fade-in py-24 md:py-32 px-6">
         <div class="max-w-3xl mx-auto text-center">
-          <p class="font-display font-normal text-xl md:text-[1.65rem] leading-[1.9] text-cream/75 tracking-wide">
+          <p class="font-display font-normal text-xl md:text-[1.65rem] leading-[1.95] text-cream/90 tracking-wide">
             Opus Formosa 是重新定義文化在自動化世界中角色的全球頂尖平台。我們橋接技術卓越與真實影響力之間的鴻溝，培育下一代年輕藝術家，引領真實人際連結與社會影響的運動。
           </p>
         </div>
       </section>
 
+      <!-- ══ 1b. 2027 Season Spotlight ══ -->
+      <section id="season-2027" class="fade-in px-6 pb-20 md:pb-28 max-w-5xl mx-auto">
+        <div class="season-panel p-8 md:p-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-8 card-divider">
+            <div>
+              <p class="font-body text-gold text-sm tracking-[0.2em] mb-2">最新樂季預告</p>
+              <h2 class="font-display font-semibold text-3xl md:text-4xl text-cream leading-tight">
+                2027 Opus 音樂節
+              </h2>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="festival2027.html" class="of-btn-outline">演出日期與場館</a>
+              <a href="artists2027.html" class="of-btn-outline">2027 藝術家陣容</a>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <a href="festival2027.html" class="card-border p-6 md:p-7 block">
+              <time datetime="2027-08-14T19:30:00+08:00" class="block font-display text-gold text-xl font-medium mb-2">
+                2027 / 08 / 14（六）19:30
+              </time>
+              <h3 class="font-display font-semibold text-xl text-cream mb-1">臺中國家歌劇院大劇院</h3>
+              <p class="font-body text-cream-dim text-base">台中場</p>
+            </a>
+            <a href="festival2027.html" class="card-border p-6 md:p-7 block">
+              <time datetime="2027-08-17T19:30:00+08:00" class="block font-display text-gold text-xl font-medium mb-2">
+                2027 / 08 / 17（二）19:30
+              </time>
+              <h3 class="font-display font-semibold text-xl text-cream mb-1">國家音樂廳</h3>
+              <p class="font-body text-cream-dim text-base">台北場</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- ══ 2. Newsletter ══ -->
-      <section id="subscribe" class="fade-in border-t border-b border-gold/12 py-14 px-6 scroll-mt-20">
+      <section id="subscribe" class="fade-in border-t border-b border-gold/20 py-16 px-6 scroll-mt-20">
         <div class="max-w-lg mx-auto text-center">
-          <p class="font-body text-gold/80 tracking-[0.28em] uppercase text-xs mb-4">訂閱電子報</p>
-          <h2 class="font-display font-normal text-2xl text-cream mb-2">搶先掌握最新消息</h2>
-          <p class="font-body text-cream-dim text-sm mb-8">獨家演出資訊與 Opus Formosa 動態</p>
+          <p class="font-body text-gold text-sm tracking-[0.22em] mb-3">訂閱電子報</p>
+          <h2 class="font-display font-medium text-2xl md:text-3xl text-cream mb-2">搶先掌握最新消息</h2>
+          <p class="font-body text-cream-dim text-base mb-8">獨家演出資訊、2027 樂季售票與 Opus Formosa 動態</p>
           <form id="signup-form-zh" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input type="email" name="entry.237650249" placeholder="您的電子郵件地址" required
-              class="flex-1 px-4 py-3 bg-transparent border border-gold/25 text-cream placeholder-warm/70 text-sm font-body focus:outline-none focus:border-gold/60 transition-colors" />
-            <button type="submit"
-              class="border border-gold text-gold hover:bg-gold hover:text-ink font-body text-sm tracking-[0.2em] uppercase px-7 py-3 transition-all duration-300 whitespace-nowrap">
+            <label for="signup-email-zh" class="sr-only-field">您的電子郵件地址</label>
+            <input
+              id="signup-email-zh"
+              type="email"
+              name="entry.237650249"
+              autocomplete="email"
+              placeholder="您的電子郵件地址"
+              required
+              class="flex-1 min-h-[44px] px-4 py-3 bg-transparent border border-gold/30 text-cream placeholder-cream-dim/70 text-sm font-body focus:border-gold transition-colors duration-200"
+            />
+            <button type="submit" class="of-btn-outline whitespace-nowrap">
               訂閱
             </button>
           </form>
-          <p id="signup-msg-zh" class="hidden mt-5 text-gold text-sm font-body">感謝訂閱！我們會盡快與您聯繫。</p>
+          <p id="signup-msg-zh" class="hidden mt-5 text-gold text-sm font-body" role="status" aria-live="polite">
+            感謝訂閱！我們會盡快與您聯繫。
+          </p>
           <script>
             document.getElementById('signup-form-zh').addEventListener('submit', function(e) {
               e.preventDefault();
@@ -278,13 +253,13 @@
       </section>
 
       <!-- ══ 3. Letter from Artistic Director ══ -->
-      <section id="letter" class="fade-in py-20 md:py-28 px-6">
-        <div class="max-w-2xl mx-auto paper px-8 md:px-14 py-12 md:py-18">
-          <p class="font-body text-warm tracking-[0.22em] uppercase text-xs mb-6">藝術總監的話</p>
-          <h2 class="font-display font-semibold text-2xl md:text-3xl text-ink mb-10 leading-snug">
+      <section id="letter" class="fade-in py-20 md:py-28 px-6 scroll-mt-20">
+        <div class="max-w-2xl mx-auto paper px-7 sm:px-10 md:px-14 py-12 md:py-16">
+          <p class="font-body text-warm text-sm tracking-[0.2em] mb-5">藝術總監的話</p>
+          <h2 class="font-display font-semibold text-2xl md:text-3xl text-ink mb-9 leading-snug">
             為什麼創立 Opus Formosa
           </h2>
-          <div class="space-y-5 font-body text-[1.08rem] leading-[1.85] text-ink/80">
+          <div class="space-y-5 font-body text-[1.06rem] leading-[1.9] text-ink/85">
             <p>他們說，要精通一門技藝需要一萬個小時。在我三十幾歲時，我已經在鋼琴前度過了超過五萬個小時。</p>
             <p>從茱莉亞、柯蒂斯的訓練到超過一千場音樂會，我的人生圍繞著琴房裡的技藝與舞台上的能量。我鑽研理論與歷史，反覆聆聽歷史錄音向過去學習。我花了無數小時問自己：如何從一個音走到下一個音，如何把一個樂句與下一個樂句連起來，如何在一個和弦裡找到恰當的平衡。我熱愛這個過程，人生因而充實；能讓這些傑作在聲響中復活，讓琴房裡的孤獨時光都有了意義。</p>
             <p>然後，疫情來了，音樂停了。</p>
@@ -297,7 +272,7 @@
             <p>我從小是獨生子，不斷遷徙——從洛杉磯到台北、紐澤西、紐約、費城。後來，職業生涯讓我繼續流浪，從小岩城、薩凡納到珀斯、柏林、畢爾包、上海、東京。回望這一路，最有意義的不是掌聲，而是沿途成為我朋友與家人的人。</p>
             <p>所以我創立了 Opus Formosa。</p>
             <p>我職業生涯的下一章，不是我能彈得多完美，而是我能與多少人建立連結。透過在巴斯克與台灣的新音樂節，我用音樂作為平台，把一路上遇見的人聚在一起。我們支持年輕藝術家，用特別的節目策劃體驗——不只是為了藝術，更是為了人與人的連結。</p>
-            <blockquote class="pull-q text-xl md:text-2xl my-8 leading-[1.65]" style="border-color:#c89840;color:#7a5220;">
+            <blockquote class="pull-q pull-q--accent text-xl md:text-2xl my-8 leading-[1.65]">
               我花了五萬個小時學習怎麼彈琴。現在，我用餘生學怎麼去聽——聽音樂，也聽你。
             </blockquote>
           </div>
@@ -306,22 +281,16 @@
       </section>
 
       <!-- ══ 4. Photo Gallery ══ -->
-      <section class="fade-in px-6 pb-4 max-w-5xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-1.5">
-          <div class="overflow-hidden group relative">
-            <div class="absolute inset-0 bg-ink/30 group-hover:bg-ink/0 transition-colors duration-700 z-10"></div>
-            <img src="assets/steven-masterclass.jpg" alt="大師課指導"
-              class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700" />
+      <section class="fade-in px-6 pb-6 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+          <div class="of-photo-frame h-64">
+            <img src="assets/steven-masterclass.jpg" alt="林易進行大師課指導" loading="lazy" decoding="async" />
           </div>
-          <div class="overflow-hidden group relative">
-            <div class="absolute inset-0 bg-ink/30 group-hover:bg-ink/0 transition-colors duration-700 z-10"></div>
-            <img src="assets/steven-lin-recital.jpg" alt="音樂會演出"
-              class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="of-photo-frame h-64">
+            <img src="assets/steven-lin-recital.jpg" alt="音樂會演出現場" loading="lazy" decoding="async" />
           </div>
-          <div class="overflow-hidden group relative">
-            <div class="absolute inset-0 bg-ink/30 group-hover:bg-ink/0 transition-colors duration-700 z-10"></div>
-            <img src="assets/steven-lin-tso.jpg" alt="台北市立交響樂團"
-              class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="of-photo-frame h-64">
+            <img src="assets/steven-lin-tso.jpg" alt="與台北市立交響樂團合作演出" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
@@ -329,99 +298,101 @@
       <!-- ══ 5. Problem ══ -->
       <section id="problem" class="fade-in py-24 md:py-32 px-6 max-w-5xl mx-auto">
         <div class="flex items-start gap-4 md:gap-8 mb-14">
-          <span class="sec-num">01</span>
-          <div class="pt-3 md:pt-6">
-            <p class="font-body text-gold/80 tracking-[0.28em] uppercase text-xs mb-3">問題</p>
+          <span class="sec-num" aria-hidden="true">01</span>
+          <div class="pt-3 md:pt-5 min-w-0">
+            <p class="font-body text-gold text-sm tracking-[0.2em] mb-2">問題</p>
             <h2 class="font-display font-semibold text-3xl md:text-5xl text-cream mb-4 leading-tight">雙重危機</h2>
             <p class="font-body text-cream-dim text-base leading-relaxed max-w-xl">
               我們正在解決 21 世紀最緊迫的兩大社會文化挑戰。
             </p>
           </div>
         </div>
-        <div class="grid md:grid-cols-2 gap-4 md:ml-[calc(clamp(5rem,12vw,10rem)+2rem)]">
+        <div class="grid md:grid-cols-2 gap-4 md:ml-[calc(clamp(4.5rem,11vw,9rem)+2rem)]">
           <div class="card-border p-8 md:p-10">
-            <h3 class="font-display font-semibold text-xl text-gold mb-4 pb-4" style="border-bottom:1px solid rgba(200,152,64,0.15)">音樂院的斷層</h3>
-            <p class="font-body text-cream/75 leading-relaxed">傳統音樂院培養出技術無懈可擊的音樂家，卻對現實市場毫無準備。他們帶著頂尖技藝畢業，卻缺乏建立永續生計所需的創業精神、品牌意識與社交智慧。</p>
+            <h3 class="font-display font-semibold text-xl text-gold mb-4 pb-4 card-divider">音樂院的斷層</h3>
+            <p class="font-body text-cream/85 leading-relaxed">傳統音樂院培養出技術無懈可擊的音樂家，卻對現實市場毫無準備。他們帶著頂尖技藝畢業，卻缺乏建立永續生計所需的創業精神、品牌意識與社交智慧。</p>
           </div>
           <div class="card-border p-8 md:p-10">
-            <h3 class="font-display font-semibold text-xl text-gold mb-4 pb-4" style="border-bottom:1px solid rgba(200,152,64,0.15)">社會孤立</h3>
-            <p class="font-body text-cream/75 leading-relaxed">在 AI 與數位飽和的時代，社會表面上越來越「連結」，實則日益孤立。社群渴望只有面對面文化交流才能給予的親密感、深度與共同體驗。</p>
+            <h3 class="font-display font-semibold text-xl text-gold mb-4 pb-4 card-divider">社會孤立</h3>
+            <p class="font-body text-cream/85 leading-relaxed">在 AI 與數位飽和的時代，社會表面上越來越「連結」，實則日益孤立。社群渴望只有面對面文化交流才能給予的親密感、深度與共同體驗。</p>
           </div>
         </div>
       </section>
 
-      <!-- Gold divider -->
       <div class="gold-rule max-w-5xl mx-auto px-6"></div>
 
       <!-- ══ 6. Solution ══ -->
       <section id="solution" class="fade-in py-24 md:py-32 px-6 max-w-5xl mx-auto">
         <div class="flex items-start gap-4 md:gap-8 mb-14">
-          <span class="sec-num">02</span>
-          <div class="pt-3 md:pt-6">
-            <p class="font-body text-gold/80 tracking-[0.28em] uppercase text-xs mb-3">解方</p>
+          <span class="sec-num" aria-hidden="true">02</span>
+          <div class="pt-3 md:pt-5 min-w-0">
+            <p class="font-body text-gold text-sm tracking-[0.2em] mb-2">解方</p>
             <h2 class="font-display font-semibold text-3xl md:text-5xl text-cream mb-4 leading-tight">沙龍系列</h2>
             <p class="font-body text-cream-dim text-base leading-relaxed max-w-xl">
               我們將舞台從遙遠的音樂廳移入社群核心——博物館、藝廊、酒莊、鄉村俱樂部與歷史場域。
             </p>
           </div>
         </div>
-        <div class="grid md:grid-cols-3 gap-4 md:ml-[calc(clamp(5rem,12vw,10rem)+2rem)]">
+        <div class="grid md:grid-cols-3 gap-4 md:ml-[calc(clamp(4.5rem,11vw,9rem)+2rem)]">
           <div class="card-border p-8">
-            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4" style="border-bottom:1px solid rgba(200,152,64,0.15)">應用藝術家培育</h3>
-            <p class="font-body text-cream/75 text-base leading-relaxed">新銳藝術家透過大師課與現場演出，接受溝通、觀眾互動與人脈建立的實作教育。沙龍系列是他們的現實孵化器。</p>
+            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4 card-divider">應用藝術家培育</h3>
+            <p class="font-body text-cream/85 text-base leading-relaxed">新銳藝術家透過大師課與現場演出，接受溝通、觀眾互動與人脈建立的實作教育。沙龍系列是他們的現實孵化器。</p>
           </div>
           <div class="card-border p-8">
-            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4" style="border-bottom:1px solid rgba(200,152,64,0.15)">社群融合</h3>
-            <p class="font-body text-cream/75 text-base leading-relaxed">我們打造商業領袖、創意工作者與在地居民面對面互動的場域，以高品質人際連結取代螢幕時間。</p>
+            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4 card-divider">社群融合</h3>
+            <p class="font-body text-cream/85 text-base leading-relaxed">我們打造商業領袖、創意工作者與在地居民面對面互動的場域，以高品質人際連結取代螢幕時間。</p>
           </div>
           <div class="card-border p-8">
-            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4" style="border-bottom:1px solid rgba(200,152,64,0.15)">零門檻參與</h3>
-            <p class="font-body text-cream/75 text-base leading-relaxed">所有沙龍音樂會對社群完全免費，讓卓越觸手可及，並重建藝術家作為重要社會錨點的地位。</p>
+            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4 card-divider">零門檻參與</h3>
+            <p class="font-body text-cream/85 text-base leading-relaxed">所有沙龍音樂會對社群完全免費，讓卓越觸手可及，並重建藝術家作為重要社會錨點的地位。</p>
           </div>
         </div>
       </section>
 
-      <!-- Gold divider -->
       <div class="gold-rule max-w-5xl mx-auto px-6"></div>
 
       <!-- ══ 7. Education ══ -->
       <section id="education" class="fade-in py-24 md:py-32 px-6 max-w-5xl mx-auto">
         <div class="flex items-start gap-4 md:gap-8 mb-14">
-          <span class="sec-num">03</span>
-          <div class="pt-3 md:pt-6">
-            <p class="font-body text-gold/80 tracking-[0.28em] uppercase text-xs mb-3">學人計畫</p>
+          <span class="sec-num" aria-hidden="true">03</span>
+          <div class="pt-3 md:pt-5 min-w-0">
+            <p class="font-body text-gold text-sm tracking-[0.2em] mb-2">學人計畫</p>
             <h2 class="font-display font-semibold text-3xl md:text-5xl text-cream leading-tight">
               技藝之外，<br/>藝術家的完整生命
             </h2>
           </div>
         </div>
-        <div class="grid md:grid-cols-2 gap-10 md:gap-14 md:ml-[calc(clamp(5rem,12vw,10rem)+2rem)] items-center">
-          <div class="overflow-hidden group relative">
-            <div class="absolute inset-0 bg-gold/5 group-hover:bg-transparent transition-colors duration-700 z-10 mix-blend-multiply"></div>
-            <img src="assets/steven-masterclass.jpg" alt="林易進行大師課指導"
-              class="w-full h-80 object-cover brightness-75 group-hover:brightness-90 group-hover:scale-[1.03] transition-all duration-700" />
+        <div class="grid md:grid-cols-2 gap-10 md:gap-14 md:ml-[calc(clamp(4.5rem,11vw,9rem)+2rem)] items-center">
+          <div class="of-photo-frame h-80">
+            <img
+              src="assets/steven-masterclass.jpg"
+              alt="林易進行大師課指導"
+              loading="lazy"
+              decoding="async"
+              class="brightness-90"
+            />
           </div>
           <div>
-            <div class="space-y-4 font-body text-cream/75 leading-relaxed">
+            <div class="space-y-4 font-body text-cream/85 leading-relaxed">
               <p>Opus Formosa 學人計畫是一個為傑出新銳藝術家而設的深度教育課程——一個讓技術精湛只是起點的空間。</p>
               <p>師法 Marlboro、Aspen、Perlman 等美國頂尖音樂機構的精神，我們的計畫將年輕音樂家浸潤於藝術生涯的完整面貌：與一流大師並肩演出、在溝通與觀眾互動上的嚴謹指導，以及建立永續事業所需的創業工具。</p>
               <p>我們相信，連結勝於競爭。藝術家最重要的技藝，不在琴房裡——而在進入那個房間的方式。</p>
             </div>
-            <ul class="mt-8 space-y-4 pt-8" style="border-top:1px solid rgba(200,152,64,0.15)">
+            <ul class="mt-8 space-y-4 pt-8 border-t border-gold/20">
               <li class="flex items-center gap-4 font-body text-sm text-cream-dim">
-                <span class="w-5 h-px bg-gold/50 flex-shrink-0"></span>
+                <span class="w-5 h-px bg-gold/60 flex-shrink-0" aria-hidden="true"></span>
                 與國際大師並肩同台演出
               </li>
               <li class="flex items-center gap-4 font-body text-sm text-cream-dim">
-                <span class="w-5 h-px bg-gold/50 flex-shrink-0"></span>
+                <span class="w-5 h-px bg-gold/60 flex-shrink-0" aria-hidden="true"></span>
                 溝通、品牌建立與藝術經營大師課
               </li>
               <li class="flex items-center gap-4 font-body text-sm text-cream-dim">
-                <span class="w-5 h-px bg-gold/50 flex-shrink-0"></span>
+                <span class="w-5 h-px bg-gold/60 flex-shrink-0" aria-hidden="true"></span>
                 非競爭性環境，守護每位藝術家的獨特聲音
               </li>
               <li class="flex items-center gap-4 font-body text-sm text-cream-dim">
-                <span class="w-5 h-px bg-gold/50 flex-shrink-0"></span>
+                <span class="w-5 h-px bg-gold/60 flex-shrink-0" aria-hidden="true"></span>
                 在親密、高張力的沙龍場域中累積真實演出歷練
               </li>
             </ul>
@@ -429,99 +400,120 @@
         </div>
       </section>
 
-      <!-- Gold divider -->
       <div class="gold-rule max-w-5xl mx-auto px-6"></div>
 
       <!-- ══ 8. Global ══ -->
       <section id="global" class="fade-in py-24 md:py-32 px-6 max-w-5xl mx-auto">
         <div class="flex items-start gap-4 md:gap-8">
-          <span class="sec-num">04</span>
-          <div class="pt-3 md:pt-6">
-            <p class="font-body text-gold/80 tracking-[0.28em] uppercase text-xs mb-3">全球版圖</p>
+          <span class="sec-num" aria-hidden="true">04</span>
+          <div class="pt-3 md:pt-5 min-w-0">
+            <p class="font-body text-gold text-sm tracking-[0.2em] mb-2">全球版圖</p>
             <h2 class="font-display font-semibold text-3xl md:text-5xl text-cream mb-6 leading-tight">台灣 · 巴斯克 · 世界</h2>
-            <p class="font-body text-cream-dim text-lg leading-relaxed max-w-2xl">
+            <p class="font-body text-cream-dim text-lg leading-relaxed max-w-2xl mb-8">
               我們在巴斯克與台灣的旗艦音樂節是終極試驗場。在這些關鍵市場，教育使命與公共舞台相遇，大規模證明音樂是人際連結的強大催化劑。
             </p>
+            <div class="flex flex-wrap gap-3">
+              <a href="festival2026.html" class="of-btn-outline">回顧 Edition 2026</a>
+              <a href="bilbao.html" class="of-btn-outline">畢爾包巡演紀錄</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Gold divider -->
       <div class="gold-rule max-w-5xl mx-auto px-6"></div>
 
       <!-- ══ 9. Support ══ -->
       <section id="invest" class="fade-in py-24 md:py-32 px-6 max-w-5xl mx-auto">
         <div class="flex items-start gap-4 md:gap-8 mb-14">
-          <span class="sec-num">05</span>
-          <div class="pt-3 md:pt-6">
-            <p class="font-body text-gold/80 tracking-[0.28em] uppercase text-xs mb-3">支持我們的使命</p>
+          <span class="sec-num" aria-hidden="true">05</span>
+          <div class="pt-3 md:pt-5 min-w-0">
+            <p class="font-body text-gold text-sm tracking-[0.2em] mb-2">支持我們的使命</p>
             <h2 class="font-display font-semibold text-3xl md:text-5xl text-cream mb-4 leading-tight">對社會架構的投資</h2>
             <p class="font-body text-cream-dim text-base max-w-xl">您的貢獻在三大戰略支柱上帶來回報。</p>
           </div>
         </div>
-        <div class="grid md:grid-cols-3 gap-4 md:ml-[calc(clamp(5rem,12vw,10rem)+2rem)]">
+        <div class="grid md:grid-cols-3 gap-4 md:ml-[calc(clamp(4.5rem,11vw,9rem)+2rem)]">
           <div class="card-border p-8">
-            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4" style="border-bottom:1px solid rgba(200,152,64,0.15)">藝術家加速計畫</h3>
-            <p class="font-body text-cream/75 text-base leading-relaxed">直接資助生活補貼、旅費與商業教育，將演奏大師轉化為自給自足的創業者。</p>
+            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4 card-divider">藝術家加速計畫</h3>
+            <p class="font-body text-cream/85 text-base leading-relaxed">直接資助生活補貼、旅費與商業教育，將演奏大師轉化為自給自足的創業者。</p>
           </div>
           <div class="card-border p-8">
-            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4" style="border-bottom:1px solid rgba(200,152,64,0.15)">可量化的成效</h3>
-            <p class="font-body text-cream/75 text-base leading-relaxed">透過出席數據、場地合作與觀眾人口增長，帶來可量化的具體回報。</p>
+            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4 card-divider">可量化的成效</h3>
+            <p class="font-body text-cream/85 text-base leading-relaxed">透過出席數據、場地合作與觀眾人口增長，帶來可量化的具體回報。</p>
           </div>
           <div class="card-border p-8">
-            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4" style="border-bottom:1px solid rgba(200,152,64,0.15)">文化傳承</h3>
-            <p class="font-body text-cream/75 text-base leading-relaxed">在日益自動化的世界中，以可見的領導角色守護以人為本的藝術。</p>
+            <h3 class="font-display font-semibold text-lg text-gold mb-4 pb-4 card-divider">文化傳承</h3>
+            <p class="font-body text-cream/85 text-base leading-relaxed">在日益自動化的世界中，以可見的領導角色守護以人為本的藝術。</p>
           </div>
+        </div>
+        <div class="mt-10 md:ml-[calc(clamp(4.5rem,11vw,9rem)+2rem)]">
+          <a href="friends.html" class="of-btn-outline">了解贊助與支持方式</a>
         </div>
       </section>
 
       <!-- ══ 10. Contact ══ -->
-      <section id="contact" class="fade-in py-24 px-6 text-center" style="border-top:1px solid rgba(200,152,64,0.1)">
+      <section id="contact" class="fade-in py-24 px-6 text-center border-t border-gold/15">
         <div class="max-w-lg mx-auto">
-          <p class="font-body text-gold/80 tracking-[0.28em] uppercase text-xs mb-4">聯絡我們</p>
+          <p class="font-body text-gold text-sm tracking-[0.22em] mb-4">聯絡我們</p>
           <h2 class="font-display font-normal text-3xl md:text-4xl text-cream mb-10">讓我們開始對話</h2>
-          <a href="mailto:info@opusformosa.org"
-            class="inline-block border border-gold/60 text-gold hover:bg-gold hover:text-ink font-body text-sm tracking-[0.2em] uppercase px-10 py-4 transition-all duration-300">
+          <a href="mailto:info@opusformosa.org" class="of-btn-outline px-10 py-4 tracking-[0.18em]">
             info@opusformosa.org
           </a>
         </div>
       </section>
-
     </main>
 
     <!-- ══════════════ FOOTER ══════════════ -->
-    <footer style="border-top:1px solid rgba(200,152,64,0.15)" class="py-16 px-6 text-center">
+    <footer class="border-t border-gold/20 py-16 px-6 text-center">
       <div class="max-w-4xl mx-auto">
         <h2 class="font-display font-normal text-2xl text-cream mb-1">Opus Formosa</h2>
         <p class="font-body text-cream-dim text-sm mb-1">福爾摩沙藝響</p>
-        <p class="font-body text-[0.65rem] tracking-wide mb-8" style="color:rgba(158,144,128,0.75)">北市演藝團體第二一九二字號</p>
+        <p class="font-body text-xs tracking-wide text-cream-dim/80 mb-8">北市演藝團體第二一九二字號</p>
         <div class="flex justify-center gap-6 mb-8">
           <a href="https://www.facebook.com/profile.php?id=61559731449701" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
-            class="text-cream-dim/50 hover:text-gold transition-colors duration-300">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            class="inline-flex items-center justify-center w-11 h-11 text-cream-dim hover:text-gold transition-colors duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
           </a>
           <a href="https://www.instagram.com/opus_formosa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-            class="text-cream-dim/50 hover:text-gold transition-colors duration-300">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            class="inline-flex items-center justify-center w-11 h-11 text-cream-dim hover:text-gold transition-colors duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
           </a>
           <a href="https://www.youtube.com/@OpusFormosa" target="_blank" rel="noopener noreferrer" aria-label="YouTube"
-            class="text-cream-dim/50 hover:text-gold transition-colors duration-300">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            class="inline-flex items-center justify-center w-11 h-11 text-cream-dim hover:text-gold transition-colors duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </a>
         </div>
-        <div class="w-10 h-px mx-auto mb-6" style="background:rgba(200,152,64,0.2)"></div>
-        <p class="font-body text-[0.65rem]" style="color:rgba(158,144,128,0.7)">&copy; 2025 Opus Formosa. All rights reserved.</p>
+        <div class="w-10 h-px mx-auto mb-6 bg-gold/25"></div>
+        <p class="font-body text-xs text-cream-dim/75">&copy; 2025–2026 Opus Formosa. All rights reserved.</p>
       </div>
     </footer>
 
     <script src="assets/nav-toggle.js" defer></script>
     <script>
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
-        });
-      }, { threshold: 0.07 });
-      document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+      (function () {
+        var marquee = document.getElementById('hero-marquee');
+        var toggle = document.getElementById('marquee-toggle');
+        if (marquee && toggle) {
+          toggle.addEventListener('click', function () {
+            var paused = marquee.classList.toggle('is-paused');
+            toggle.textContent = paused ? '播放' : '暫停';
+            toggle.setAttribute('aria-label', paused ? '恢復滾動文字' : '暫停滾動文字');
+          });
+        }
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                obs.unobserve(e.target);
+              }
+            });
+          }, { threshold: 0.07 });
+          document.querySelectorAll('.fade-in').forEach(function (el) { obs.observe(el); });
+        } else {
+          document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('is-visible'); });
+        }
+      })();
     </script>
   </body>
 </html>

@@ -1,0 +1,369 @@
+/* Opus Formosa — Editorial Brand System & Anti-Slop Craft Floor
+ * Tokens, bilingual serif hierarchy (Cormorant Garamond + Crimson Pro + Noto Serif TC),
+ * compositor-only motion, WCAG AA contrast, and reduced-motion discipline.
+ */
+
+:root {
+  --of-ink: #0d0b09;
+  --of-surface: #181410;
+  --of-surface-soft: #26211c;
+  --of-paper: #f5ede0;
+  --of-cream: #f0e8d8;
+  --of-cream-dim: #b5a898;
+  --of-warm: #6b5e52;
+  --of-gold: #c89840;
+  --of-gold-hover: #dab05e;
+  --of-accent-ink: #7a5220;
+  --of-gold-line: rgba(200, 152, 64, 0.22);
+  --of-gold-line-subtle: rgba(200, 152, 64, 0.16);
+  --of-gold-line-strong: rgba(200, 152, 64, 0.5);
+  --of-gold-faint: rgba(200, 152, 64, 0.08);
+  --of-card-bg: rgba(24, 20, 16, 0.62);
+  --of-card-bg-hover: rgba(200, 152, 64, 0.045);
+  --of-panel-bg: rgba(24, 20, 16, 0.78);
+  --of-marquee-bg: rgba(13, 11, 9, 0.78);
+  --of-sec-num: rgba(200, 152, 64, 0.11);
+  --of-hero-glow: radial-gradient(ellipse 78% 58% at 50% 38%, rgba(200, 152, 64, 0.075) 0%, transparent 70%);
+  --of-paper-shadow: 0 0 0 1px rgba(200, 152, 64, 0.14), 0 28px 72px rgba(0, 0, 0, 0.52), 0 0 110px rgba(200, 152, 64, 0.05);
+  --of-font-display: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+  --of-font-body: 'Crimson Pro', 'Noto Serif TC', Georgia, serif;
+  --of-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--of-ink);
+  color: var(--of-cream);
+}
+
+body {
+  font-family: var(--of-font-body);
+  line-height: 1.75;
+}
+
+/* ── Subtle archival grain ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Typography craft ── */
+h1,
+h2,
+h3 {
+  font-family: var(--of-font-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+p,
+blockquote {
+  text-wrap: pretty;
+}
+
+/* ── Accessible focus rings ── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--of-gold);
+  outline-offset: 3px;
+}
+
+/* ── Progressive scroll reveal (visible by default if JS fails) ── */
+html.js-ready .fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.85s var(--of-ease-editorial),
+    transform 0.85s var(--of-ease-editorial);
+}
+
+html.js-ready .fade-in.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Hero glow & editorial surfaces ── */
+.hero-glow {
+  background: var(--of-hero-glow);
+}
+
+.season-panel {
+  border: 1px solid var(--of-gold-line);
+  background-color: var(--of-panel-bg);
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--of-gold-line-strong), transparent);
+}
+
+.paper {
+  background: var(--of-paper);
+  color: var(--of-ink);
+  box-shadow: var(--of-paper-shadow);
+}
+
+.card-border {
+  border: 1px solid var(--of-gold-line);
+  background-color: var(--of-card-bg);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s var(--of-ease-editorial);
+}
+
+.card-border:hover {
+  border-color: var(--of-gold-line-strong);
+  background-color: var(--of-card-bg-hover);
+}
+
+a.card-border:hover {
+  transform: translateY(-2px);
+}
+
+.card-divider {
+  border-bottom: 1px solid var(--of-gold-line-subtle);
+}
+
+/* ── Oversized section numeral ── */
+.sec-num {
+  font-family: var(--of-font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  font-size: clamp(4.5rem, 11vw, 9rem);
+  line-height: 0.92;
+  color: var(--of-sec-num);
+  user-select: none;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+/* ── Pull quote ── */
+.pull-q {
+  border-left: 2px solid var(--of-gold);
+  padding-left: 1.5rem;
+  font-family: var(--of-font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.pull-q--accent {
+  color: var(--of-accent-ink);
+}
+
+/* ── Editorial Buttons (compositor/color transitions only, >=44px target) ── */
+.of-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0.72rem 1.85rem;
+  border: 1px solid var(--of-gold);
+  background-color: var(--of-gold);
+  color: var(--of-ink);
+  font-family: var(--of-font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.18s ease;
+}
+
+.of-btn-primary:hover {
+  background-color: var(--of-gold-hover);
+  border-color: var(--of-gold-hover);
+}
+
+.of-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.of-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.of-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0.72rem 1.85rem;
+  border: 1px solid var(--of-gold-line-strong);
+  background-color: transparent;
+  color: var(--of-gold);
+  font-family: var(--of-font-body);
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.18s ease;
+}
+
+.of-btn-outline:hover {
+  background-color: var(--of-gold);
+  border-color: var(--of-gold);
+  color: var(--of-ink);
+}
+
+.of-btn-outline:active {
+  transform: translateY(1px);
+}
+
+.of-btn-outline:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Photo frames (no layout shift, subtle border feedback) ── */
+.of-photo-frame {
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--of-gold-line-subtle);
+  background-color: var(--of-surface);
+  transition: border-color 0.3s ease;
+}
+
+.of-photo-frame:hover {
+  border-color: var(--of-gold-line-strong);
+}
+
+.of-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Marquee with pause control (WCAG 2.2.2) ── */
+.marquee-bar {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--of-gold-line);
+  border-bottom: 1px solid var(--of-gold-line);
+  background-color: var(--of-marquee-bg);
+}
+
+.marquee-wrap {
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.7rem 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: of-marquee 38s linear infinite;
+}
+
+.marquee-bar:hover .marquee-track,
+.marquee-bar:focus-within .marquee-track,
+.marquee-bar.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0 0.75rem;
+  border-left: 1px solid var(--of-gold-line);
+  background: transparent;
+  color: var(--of-cream-dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.marquee-toggle:hover {
+  color: var(--of-gold);
+  background-color: var(--of-gold-faint);
+}
+
+@keyframes of-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Scroll indicator pulse ── */
+.scroll-line {
+  animation: of-spulse 2.4s ease-in-out infinite;
+}
+
+@keyframes of-spulse {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scaleY(0.65);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scaleY(1);
+  }
+}
+
+/* ── Screen-reader utility ── */
+.sr-only-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Reduced motion respect ── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js-ready .fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .scroll-line {
+    animation: none;
+    opacity: 0.45;
+  }
+
+  a.card-border:hover {
+    transform: none;
+  }
+}
